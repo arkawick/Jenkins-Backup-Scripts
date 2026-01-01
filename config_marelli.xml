@@ -1,0 +1,175 @@
+<flow-definition plugin="workflow-job@1400.v7fd111b_ec82f"> 
+▼<actions> 
+org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobAction plugin="pipeline-model-definition@2.2198.v41dd8ef6dd56"/> < 
+▼<org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction plugin="pipeline-model-definition@2.2198.v41dd8ef6dd56"> 
+<jobProperties/> 
+<triggers/> 
+<parameters/> 
+▼<options> 
+<string>skipDefaultCheckout</string> 
+</options> 
+</org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobProperty TrackerAction> 
+</actions> 
+<description/> 
+<keepDependencies>false</keepDependencies> 
+▼<properties> 
+<hudson.model.Parameters DefinitionProperty> 
+▼<parameterDefinitions> 
+▼<hudson.model.BooleanParameterDefinition> 
+<name>RTE_gen_Required</name> 
+<description>THIS IS A MANDATORY PARAMETER Select the checkbox if "RTE_gen" stage is required to be executed.</description> 
+<defaultValue>false</defaultValue> 
+</hudson.model.BooleanParameterDefinition> 
+<hudson.model.StringParameterDefinition> 
+<name>dz110RepoBranch</name> 
+<description>THIS IS A MANDATORY PARAMETER Branch of the repository to be cloned</description> 
+<defaultValue>feature/BSW</defaultValue> 
+<trim>false</trim> 
+</hudson.model.StringParameterDefinition> 
+▼<org.biouno.unochoice.CascadeChoiceParameter plugin="uno-choice@2.8.3"> 
+<name>Project_Key</name> < 
+description>THIS IS A MANDATORY PARAMETER Project Key of the Repository to be cloned for the Build.</description> 
+<randomName>choice-parameter-11200940622457122</random/Name> 
+<visibleItemCount>1</visibleItemCount> 
+▼<script class="org.biouno.unochoice.model.GroovyScript"> 
+▼<secureScript plugin="script-security@1336.vf33a_a_9863911"> 
+<script>return ['VAD', 'VETL']</script> 
+<sandbox>true</sandbox> 
+</secureScript>
+
+
+
+<securefallbackScript plugin="script-security@1336.vf33a_a_9863911"> 
+<script/> 
+<sandbox>true</sandbox> 
+</secureFallbackScript> 
+</script> 
+<projectName>BSW</projectName> 
+<projectFullName>AHZI/BSWC/projectFullName> 
+<parameters class="linked-hash-map"/> 
+creferencedParameters/> 
+<choiceType>PT_SINGLE_SELECT</choiceType> 
+<filterable>false</filterable> 
+<filterLength>1</filterLength> 
+</org.biouno.unochoice.CascadeChoiceParameter> 
+chudson.plugins.validating_string parameter.ValidatingStringParameterDefinition plugin-"validating-string-parameter@183.v3748e79b_9737"> 
+<name>sender</name> 
+<description>THIS IS A JENKINS SPECIFIC PARAMETER. Email address of sender for Email Notifications</description> 
+<defaultValue>eptpreprodjenkins@marelli.com/defaultValue> 
+<regex>^[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@marelli.com</regex> 
+failedValidationMessage>Email Name should not be containing special characters like % or S. And domain should be end with @marelli.comc/falledValidationMessage> 
+< </hudson.plugins.validating_string parameter.ValidatingStringParameterDefinition> 
+chudson.plugins.validating_string parameter.ValidatingStringParameterDefinition plugin-"validating-string-parameter@183.v3748e79b_9737"> 
+<name>repo url</name> <description>THIS IS A MANDATORY PARAMETER URL of the project repository to be cloned for the build.</description> 
+<defaultValue>https://hub.marelli.com/bitbucket/scm/vad/dz110.git</defaultValue> 
+<regex>^(https:\/\/)+[a-zA-Z0-9.\/]*(.git)$</regex> 
+failedValidationMessage>Repository URL should be Starts with https and end with. git and it should not contain the forward (1) slashes.</failedValidationMessage> 
+< </hudson.plugins.validating_string parameter.ValidatingStringParameterDefinition> 
+chudson.plugins.validating_string parameter.ValidatingStringParameterDefinition plugin-"validating-string-parameter@183.v3748e79b_9737"> 
+<name>recipients</name> 
+<description>THIS IS A MANDATORY PARAMETER Email address of additional Recipients for receiving Email notifications</description> 
+<defaultValue>debashruti.roychoudhury@external.marelli.com</defaultValue> 
+regex>([a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@marelli.com][a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@external.marelli.com)+((,")([a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@marelli.com][a-zA-Z0-9]+(?:\.[a-zA-Z0-
+< 9]+)*@external.marelli.com))*</regex> 
+failedValidationMessage>Email Name should not be containing special characters like % S. And domain should be end with @marelli.com or@external.marelli.com/failedValidationMessage> 
+< </hudson.plugins.validating_string parameter.ValidatingStringParameterDefinition> 
+chudson.plugins.validating string parameter. ValidatingStringParameterDefinition plugin="validating-string-parameter@183.v3748e79b_9737"> 
+name>max timeout</name> < 
+description>THIS IS A JENKINS SPECIFIC PARAMETER. Maximum time the Process will wait for the user to approve/reject the pull request if present, for the repository. If the time is exceeded, < 
+Jenkins build will abort. Default value is parameter value it is represented as ABC (hours), XYZ(seconds) 1) First timeout (ABC) is poll for opened pull request. Max time default value is 2 hours 
+2) Second timeout (XYZ) is poll for Merge Pull request. Max time default value is 300 seconds.</description> 
+<defaultValue>2.0,300</defaultValue> 
+<regex>+-17(10-911-1)750-911-17(10-91 1.1)710-91+</regex>
+
+
+<failedValidationMessage>This field should be integer or float values/failedValidationMessage> 
+/hudson.plugins.validating string parameter.ValidatingStringParameterDefinition> < 
+chudson.plugins.validating string parameter.ValidatingStringParameterDefinition plugin "validating-string-parameter@183.v3748e79b_9737"> 
+<name>RLM LICENSE1</name> 
+<description>THIS IS A JENKINS SPECIFIC PARAMETER. License required for Build</description> 
+<defaultValue>139.128.37.147@5053</defaultValue> 
+<regex>^((\b25[0-5]|\b2[0-4][0-9]|\b[01]?[0-9][0-9]?)(\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3]@[0-9]+)$</regex> 
+failedValidationMessage>It should be in the format of IP address@portnumber and end with integer only or machinename@portnumber and end with integer only.</failedValidationMessage> > 
+< </hudson, plugins.validating string parameter.ValidatingStringParameterDefinition 
+</parameterDefinitions 
+</hudson.model. Parameters DefinitionProperty> 
+corg.jenkinsci.plugins.workflow.job.properties. PipelineTriggersJobProperty> 
+<triggers> 
+corg.jenkinsci.plugins.gut.GenericTrigger plugin "generic-webhook-trigger@2.2.2"> 
+<spec/> 
+<regexpfilterText>Stargetbranch</regexpFilterText> 
+<regexpfilterExpression>*.*\bdevelop\b.*$c/regexpFilterExpression> 
+<printPostContent>false</printPostContent> 
+<printContributedVariables>false</printContributedVariables> 
+<causeString>Triggered through PR for the $Ref</causeString> 
+<token>bsw</token> 
+<tokenCredentialid/> 
+<silentResponse>false</silentResponse> 
+coverrideQuietPeriod>false</overrideQuiet Period> 
+<should Not Flattern>false</shouldliotflattern> 
+<allowSeveralTriggersPerBuild>false</allowSeveral Triggers PerBuild 
+/org.jenkinsci.plugins.put.GenericTrigger> < 
+</triggers> 
+</org.jenkinsci.plugins.workflow.job.properties. PipelineTriggersJobProperty> 
+</properties> 
+<definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@3894.vd0f0248b_a_fc4"> 
+<script>pipeline {
+    agent any
+
+    stages {
+        stage('Hello') {
+            steps {
+                echo 'Hello World'
+            }
+        }
+    }
+}</script>
+
+<sandbox>true</sandbox> 
+</definition> 
+<triggers/> 
+<disabled>false</disabled> 
+</flow-definition>
+
+
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////
+
+<flow-definition plugin="workflow-job@1385.vb_58b_86ea_fff1">
+    <description/>
+<keepDependencies>false</keepDependencies>
+<properties>
+<hudson.plugins.jira.JiraProjectProperty plugin="jira@3.13"/>
+<com.dabsquared.gitlabjenkins.connection.GitLabConnectionProperty plugin="gitlab-plugin@1.8.2">
+<gitLabConnection/>
+<jobCredentialId/>
+<useAlternativeCredential>false</useAlternativeCredential>
+</com.dabsquared.gitlabjenkins.connection.GitLabConnectionProperty>
+<hudson.model.ParametersDefinitionProperty>
+<parameterDefinitions>
+<hudson.model.BooleanParameterDefinition>
+<name>RTE_gen_Required</name>
+<description>This is a Mandatory Parameter</description>
+<defaultValue>false</defaultValue>
+</hudson.model.BooleanParameterDefinition>
+<hudson.model.StringParameterDefinition>
+<name>dz110RepoBranch</name>
+<description>This is a Mandatory Parameter</description>
+<defaultValue>feature/BSW</defaultValue>
+<trim>false</trim>
+</hudson.model.StringParameterDefinition>
+</parameterDefinitions>
+</hudson.model.ParametersDefinitionProperty>
+</properties>
+<definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@3990.vd281dd77a_388">
+<script>pipeline { agent any stages { stage('Hello') { steps { echo 'Hello World' } } } } </script>
+<sandbox>true</sandbox>
+</definition>
+<triggers/>
+<disabled>false</disabled>
+</flow-definition>

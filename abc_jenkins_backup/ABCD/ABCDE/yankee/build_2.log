@@ -1,0 +1,16 @@
+Started by user Arkajyoti Bhattacharyay
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\ABCD\ABCDE\yankee
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Hello)
+[Pipeline] echo
+Hello World
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+C:\ProgramData\Jenkins\.jenkins\jobs\ABCD\jobs\ABCDE\workspace\yankee@tmp\jfrog\2\.jfrog deleted
+Finished: SUCCESS

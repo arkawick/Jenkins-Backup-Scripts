@@ -1,0 +1,185 @@
+<?xml version="1.1" encoding="UTF-8"?><flow-definition plugin="workflow-job@1385.vb_58b_86ea_fff1">
+  <actions>
+    <org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobAction plugin="pipeline-model-definition@2.2214.vb_b_34b_2ea_9b_83"/>
+    <org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction plugin="pipeline-model-definition@2.2214.vb_b_34b_2ea_9b_83">
+      <jobProperties/>
+      <triggers/>
+      <parameters/>
+      <options/>
+    </org.jenkinsci.plugins.pipeline.modeldefinition.actions.DeclarativeJobPropertyTrackerAction>
+  </actions>
+  <description/>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.plugins.jira.JiraProjectProperty plugin="jira@3.13"/>
+    <com.dabsquared.gitlabjenkins.connection.GitLabConnectionProperty plugin="gitlab-plugin@1.8.2">
+      <gitLabConnection/>
+      <jobCredentialId/>
+      <useAlternativeCredential>false</useAlternativeCredential>
+    </com.dabsquared.gitlabjenkins.connection.GitLabConnectionProperty>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition>
+          <name>username</name>
+          <defaultValue>40017114</defaultValue>
+          <trim>true</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>Password</name>
+          <defaultValue>eXV1dQ==</defaultValue>
+          <trim>true</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.TextParameterDefinition>
+          <name>code_path</name>
+          <defaultValue>d:\safex\main\Training-Schedule-Management\Project_Flies\src</defaultValue>
+          <trim>false</trim>
+        </hudson.model.TextParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>repo_path</name>
+          <defaultValue>C:\safex\Bit_Bucket</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>url</name>
+          <defaultValue>ftf/hgh</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>buildtool_gcc</name>
+          <defaultValue>no</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>buildtool_mingw</name>
+          <defaultValue>no</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>scmsetting_bitbucket</name>
+          <defaultValue>no</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>scmsetting_plasticSCM</name>
+          <defaultValue>no</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>port_number</name>
+          <defaultValue>676</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>changeset_number</name>
+          <defaultValue>jira</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>staticcode_cppcheck</name>
+          <defaultValue>no</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>testingtools_tpt</name>
+          <defaultValue>no</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>testingtools_rtrt</name>
+          <defaultValue>yes</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>Requirement_username</name>
+          <defaultValue>ravi</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>Requirement_password</name>
+          <defaultValue>jirapassword</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>Requirement_url</name>
+          <defaultValue>https://jira.com</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>Requirement_LibraryURL</name>
+          <defaultValue>c:Desktop</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>Requirement_DownloadPath</name>
+          <defaultValue>C:Desktopdownloads</defaultValue>
+          <trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+    <org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+      <triggers/>
+    </org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+  </properties>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@3990.vd281dd77a_388">
+    <script>PLASTICSCM_TARGET_REPOSITORY = 'DT000014_Verification_Tools'
+LOCAL_WORKSPACE= "C:/wkspaces/$PLASTICSCM_TARGET_REPOSITORY"
+include_path = 'C:\\GEN_LAUNCHER\\INCLUDE'
+lib_path = 'C:\\GEN_LAUNCHER\\Lib'
+src_path = 'C:\\GEN_LAUNCHER\\src'
+T55_path = 'C:\\GEN_LAUNCHER\\T55'
+tests_path = 'C:\\GEN_LAUNCHER\\tests'
+
+pipeline {
+    agent {label "Slave_TPT"}
+
+    stages {
+        stage('GCC'){
+            when{ 
+			    expression{params.buildtool_gcc=="yes"}
+			}
+            steps{
+                script{
+                    //code_path = 'D:\\safex\\main\\Training-Schedule-Management\\Project_Flies\\src'
+                    bat "g++ -std=c++11 -o ${params.code_path}\\output.exe ${params.code_path}\\main.cpp"
+                }
+            }
+             
+        }
+        stage('MingW'){
+            when{ 
+			    expression{params.buildtool_mingw=="yes"}
+			}
+            steps{
+                script{
+                    //code_path = 'D:\\safex\\main\\Training-Schedule-Management\\Project_Flies\\src'
+                    bat "g++ -std=c++11 -o ${params.code_path}\\output.exe ${params.code_path}\\main.cpp"
+                }
+                echo 'Code build is done!'
+            }
+        }
+        stage('Cppcheck'){
+            when{ 
+			    expression{params.staticcode_cppcheck=="yes" }
+			}
+            steps{
+				bat''' cppcheck --enable=all --check-config D:\\safex\\main\\Training-Schedule-Management\\Project_Flies\\src\\main.cpp'''
+            }
+        }
+        stage('TPT test'){
+            when{ 
+			    expression{params.testingtools_tpt=="yes" }
+			}
+            steps{
+                tptExecute arguments: '--run build', exePaths: 'C:\\Program Files\\TPT-18u1\\tpt.exe', executionConfiguration: [tptConfig(configuration: 'Configuration', id: '10', reportDir: "C:\\TPT_Automation\\report\\$JOB_NAME"+"_"+"${currentBuild.number}", testdataDir: "C:\\TPT_Automation\\testdata\\$JOB_NAME"+"_"+"${currentBuild.number}", timeout: 1, tptFile: 'C:\\TPT_Automation\\demo.tpt')]
+                bat "xcopy /y  C:\\TPT_Automation\\report\\$JOB_NAME"+"_"+"${currentBuild.number}\\overview.html D:\\safex\\SAFEX_SOURCE_CODE\\Node.js-Register-Login-App\\views\\tptReport"
+            }
+        }
+    }
+    
+}
+</script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>

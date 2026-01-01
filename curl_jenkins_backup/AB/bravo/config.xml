@@ -1,0 +1,47 @@
+<?xml version="1.1" encoding="UTF-8"?><flow-definition plugin="workflow-job@1385.vb_58b_86ea_fff1">
+  <description/>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.plugins.jira.JiraProjectProperty plugin="jira@3.13"/>
+    <com.dabsquared.gitlabjenkins.connection.GitLabConnectionProperty plugin="gitlab-plugin@1.8.2">
+      <gitLabConnection/>
+      <jobCredentialId/>
+      <useAlternativeCredential>false</useAlternativeCredential>
+    </com.dabsquared.gitlabjenkins.connection.GitLabConnectionProperty>
+  </properties>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@3990.vd281dd77a_388">
+    <script>/*
+ * Runs a build on a Windows pod.
+ * Tested in EKS: https://docs.aws.amazon.com/eks/latest/userguide/windows-support.html
+ */
+podTemplate(yaml: '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: jnlp
+    image: jenkins/inbound-agent:windowsservercore-1809
+  - name: shell
+    image: mcr.microsoft.com/powershell:preview-windowsservercore-1809
+    command:
+    - powershell
+    args:
+    - Start-Sleep
+    - 999999
+  nodeSelector:
+    kubernetes.io/os: windows
+''') {
+    retry(count: 2, conditions: [kubernetesAgent(), nonresumable()]) {
+        node(POD_LABEL) {
+            container('shell') {
+                powershell 'Get-ChildItem Env: | Sort Name'
+            }
+        }
+    }
+}
+</script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>
